@@ -211,19 +211,19 @@ async function runPipeline(text, fromMic) {
     replyLine.insertAdjacentHTML('beforeend', `<span class="ro-act">${action}</span>`);
   });
 
-  // 05 Speak — TTS synthesis latency (playback happens after, not counted)
-  await stage(4, randMs(120, 200));
+  // 05 Speak — real TTS latency (measures actual browser speech synthesis)
+  let pill;
+  await stage(4, null, async () => {
+    pipeNodes[4]?.classList.add('speaking');
+    pill = readoutLine(`<span class="who play">▶ speaking</span><span class="ro-bars"><i></i><i></i><i></i><i></i><i></i></span>`);
+    await speak(reply);
+    pipeNodes[4]?.classList.remove('speaking');
+    pill.classList.add('played');
+  });
 
   const total = performance.now() - t0;
   readoutLine(`<span class="who sys">round-trip</span><span class="ro-total">${Math.round(total)} ms</span> <span class="ro-note">to first audio · demo uses a hosted LLM — production Qwen pipeline targets &lt; 800 ms</span>`);
   setPipeStatus(PIPE.ws ? 'live · ' + pipeHost() : 'browser demo · live ASR + TTS');
-
-  // play the reply aloud
-  pipeNodes[4]?.classList.add('speaking');
-  const pill = readoutLine(`<span class="who play">▶ speaking</span><span class="ro-bars"><i></i><i></i><i></i><i></i><i></i></span>`);
-  await speak(reply);
-  pipeNodes[4]?.classList.remove('speaking');
-  pill.classList.add('played');
 
   pipeBusy = false;
   setPipeControls(false);
