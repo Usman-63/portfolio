@@ -42,12 +42,12 @@ function runBoot() {
   }
   sessionStorage.setItem('booted', '1');
   const lines = [
-    ['init', 'loading runtime · python 3.12'],
-    ['model', 'Qwen/QwQ-32B · faster-Whisper · Piper'],
-    ['rag', 'ChromaDB index mounted · multi-tenant'],
-    ['voice', 'Silero VAD ready · 500 ms threshold'],
-    ['net', 'WebSocket bridge open · 0 dead air'],
-    ['ok', 'session established'],
+    ['sys',  'kernel 6.1.0 · x86_64 · 16 vCPU · 32 GB RAM'],
+    ['fs',   'tmpfs mounted · /proc/shm · no disk writes'],
+    ['net',  'eth0 up · mtu 1500 · assigned 10.0.0.1'],
+    ['svc',  'uvicorn workers spawned · pid 1 → 4'],
+    ['auth', 'token verified · session key derived'],
+    ['ok',   'ready · awaiting input'],
   ];
   const wrap = boot.querySelector('.boot-lines');
   lines.forEach(([tag, txt], i) => {
